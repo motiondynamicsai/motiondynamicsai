@@ -1,13 +1,13 @@
 // Sections after the squash story: the performance lab, then cricket and golf (placeholders until their material is in)
 import { useEffect, useRef } from 'react';
 
-const lab = [
+export const lab = [
   { img: '/media/lab/lab-projected-lines.webp', title: 'Projected test zones', text: 'Ceiling projectors draw each test zone, and any sport’s lines, to official size.', alt: 'A test boundary projected from the truss around six force plates' },
   { img: '/media/lab/lab-3d-coaching.webp', title: '3D coaching', text: 'Turn the athlete in 3D and see the force under each foot.', alt: 'A coach and athlete reviewing a 3D tennis forehand on a screen' },
   { img: '/media/lab/lab-booth.webp', title: 'Live analysis booth', text: 'Joint angles, speeds, and force traces as each rep lands.', alt: 'Analysts in a booth reviewing a 3D forehand while a player hits in the hall' },
   { img: '/media/lab/lab-body-scan.webp', title: 'Athlete body scans', text: 'An opt-in 3D body scan for every athlete, as a later step.', alt: 'An athlete standing in a ring of scanning cameras' },
 ];
-const labFacts = [
+export const labFacts = [
   { value: 'Markerless', label: 'Video capture from a ceiling truss, with markers only when a test needs them.' },
   { value: 'In-ground', label: 'Force plates flush with the floor under the capture zone.' },
   { value: 'Every team', label: 'One room, with every athlete baselined each season.' },
@@ -46,7 +46,7 @@ export function CricketSection() {
 }
 
 // Muted loop that plays only while on screen, and stays on its poster for reduced motion
-function TileVideo({ src, poster, label }) {
+export function TileVideo({ src, poster, label }) {
   const videoRef = useRef(null);
   useEffect(() => {
     const video = videoRef.current;

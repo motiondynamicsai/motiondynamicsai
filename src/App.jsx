@@ -1,9 +1,17 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { RouteScroll } from './components/SiteChrome';
-import SquashLanding from './components/SquashLanding';
+import Home from './pages/Home';
+import './components/SquashLanding.css';
+import './components/Site.css';
 
-// Team and 404 pages load on demand so the landing (the QR-code entry) ships none of their code or photos.
+// The home page ships first. The squash landing, service, team and 404 pages load on demand.
+const SquashLanding = lazy(() => import('./components/SquashLanding'));
+const service = (name) => lazy(() => import('./pages/ServicePages').then((m) => ({ default: m[name] })));
+const PlatformPage = service('PlatformPage');
+const LabPage = service('LabPage');
+const BroadcastPage = service('BroadcastPage');
+const ApiPage = service('ApiPage');
 const TeamPage = lazy(() => import('./pages/TeamRoutes').then((m) => ({ default: m.TeamPage })));
 const TeamMemberPage = lazy(() => import('./pages/TeamRoutes').then((m) => ({ default: m.TeamMemberPage })));
 const NotFound = lazy(() => import('./pages/TeamRoutes').then((m) => ({ default: m.NotFound })));
@@ -18,8 +26,8 @@ function RouteBackground() {
   return null;
 }
 
-const pageFallback = <div className="page-fallback" style={{ minHeight: '100vh' }} />;
+const pageFallback = <div className="page-fallback" style={{ minHeight: '100vh', background: '#05070d' }} />;
 
 export default function App() {
-  return <BrowserRouter><RouteScroll /><RouteBackground /><Suspense fallback={pageFallback}><Routes><Route path="/" element={<SquashLanding />} /><Route path="/squash" element={<Navigate to="/" replace />} /><Route path="/team" element={<TeamPage />} /><Route path="/team/:id" element={<TeamMemberPage />} /><Route path="*" element={<NotFound />} /></Routes></Suspense></BrowserRouter>;
+  return <BrowserRouter><RouteScroll /><RouteBackground /><Suspense fallback={pageFallback}><Routes><Route path="/" element={<Home />} /><Route path="/squash" element={<SquashLanding />} /><Route path="/services" element={<Navigate to="/#services" replace />} /><Route path="/services/analytics-platform" element={<PlatformPage />} /><Route path="/services/performance-lab" element={<LabPage />} /><Route path="/services/broadcast" element={<BroadcastPage />} /><Route path="/services/api" element={<ApiPage />} /><Route path="/team" element={<TeamPage />} /><Route path="/team/:id" element={<TeamMemberPage />} /><Route path="*" element={<NotFound />} /></Routes></Suspense></BrowserRouter>;
 }

@@ -3,19 +3,12 @@ import { Link } from 'react-router-dom';
 import { FiMenu, FiRotateCw, FiX } from 'react-icons/fi';
 import { mountSquashStage } from '../lib/squashStage';
 import FilmRoom from './FilmRoom';
-import { CricketSection, LabSection, SportPlaceholder } from './MoreSections';
 import RegisterInterest from './RegisterInterest';
-import { BroadcastBanner, MdMark, PageFooter } from './SiteChrome';
+import { BarLinks, BroadcastBanner, MdMark, MenuLinks, PageFooter } from './SiteChrome';
+import { psaEvents } from '../data/services';
 import './SquashLanding.css';
 
-const events = [
-  { name: 'U.S. Open 2026', note: 'Philadelphia · Nov 1 to 7', live: true },
-  { name: 'CIB Egyptian Open', note: 'PSA' },
-  { name: 'Qatar Classic', note: 'PSA' },
-  { name: 'London Classic', note: 'PSA' },
-  { name: 'Swedish Open', note: 'PSA' },
-  { name: 'British Open', note: 'PSA' },
-];
+
 const insights = [
   { title: 'Shot maps & heatmaps' },
   { title: 'Movement tracking' },
@@ -83,11 +76,6 @@ export default function SquashLanding() {
   }, [menu]);
   useEffect(() => { if (playing) setMenu(false); }, [playing]);
   const closeMenu = () => { setMenu(false); menuBtn.current?.focus({ preventScroll: true }); };
-  const goTo = (id) => (event) => { // close the menu first so the page is free to scroll, then land the section below the bar
-    event.preventDefault();
-    setMenu(false);
-    window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-  };
   const play = () => { // on short screens Play can sit below the fold: bring the whole stage into view first
     window.scrollTo({ top: 0 });
     stage.current.play();
@@ -105,15 +93,10 @@ export default function SquashLanding() {
       <div className="sq-notice"><BroadcastBanner /></div>
       <nav aria-label="Main">
         <Link className="sq-brand" to="/" aria-label="Motion Dynamics home"><MdMark /><span><b>motion</b> <i>dynamics</i></span></Link>
-        <div className="sq-links"><a href="#insights">What you get</a><a href="#proof">On the PSA tour</a><a className="sq-x" href="#lab">Lab</a><a className="sq-x" href="#cricket">Cricket</a><a className="sq-x" href="#golf">Golf</a><Link to="/team">Our team</Link><a className="cta" href="#register" onClick={scrollToRegister}>Register interest</a><button ref={menuBtn} className="sq-menu-btn" type="button" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="sq-menu" onClick={() => (menu ? closeMenu() : setMenu(true))}>{menu ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}</button></div>
+        <div className="sq-links"><BarLinks /><a className="cta" href="#register" onClick={scrollToRegister}>Register interest</a><button ref={menuBtn} className="sq-menu-btn" type="button" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="sq-menu" onClick={() => (menu ? closeMenu() : setMenu(true))}>{menu ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}</button></div>
       </nav>
       <div className="sq-menu" id="sq-menu" ref={menuEl} hidden={!menu} onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>
-        <a href="#insights" onClick={goTo('insights')}>What you get</a>
-        <a href="#proof" onClick={goTo('proof')}>On the PSA World Tour</a>
-        <a href="#lab" onClick={goTo('lab')}>Performance lab</a>
-        <a href="#cricket" onClick={goTo('cricket')}>Cricket</a>
-        <a href="#golf" onClick={goTo('golf')}>Golf</a>
-        <Link to="/team" onClick={() => setMenu(false)}>Our team</Link>
+        <MenuLinks onNavigate={() => setMenu(false)} />
         <a className="cta" href="#register" onClick={(event) => { setMenu(false); scrollToRegister(event); }}>Register interest</a>
       </div>
     </header>
@@ -177,17 +160,9 @@ export default function SquashLanding() {
         <div className="sq-wrap">
           <div className="kick">On the PSA World Tour</div>
           <h2>The tracking behind PSA coverage.</h2>
-          <div className="sq-events">{events.map((event) => <div key={event.name} className={event.live ? 'live' : ''}><b>{event.name}</b><span>{event.note}</span>{event.live && <BroadcastBanner className="sq-ev-gx" tag="PSA" event="U.S. OPEN" dates="NOV 1 TO 7" aria-hidden="true" />}</div>)}</div>
+          <div className="sq-events">{psaEvents.map((event) => <div key={event.name} className={event.live ? 'live' : ''}><b>{event.name}</b><span>{event.note}</span>{event.live && <BroadcastBanner className="sq-ev-gx" tag="PSA" event="U.S. OPEN" dates="NOV 1 TO 7" aria-hidden="true" />}</div>)}</div>
         </div>
       </section>
-
-      <LabSection />
-      <CricketSection />
-      <SportPlaceholder id="golf" sport="Golf" title={<>Golf, in 3D. <em>The full swing, frame by frame.</em></>} tiles={[
-        { title: 'Swing capture', img: '/media/golf/golf-swing-strobe.webp', video: '/media/golf/golf-swing-strobe.mp4', alt: 'A strobe of one golf swing, every club position layered over the player' },
-        { title: '3D swing model', img: '/media/golf/golf-3d-model.webp', video: '/media/golf/golf-3d-model.mp4', alt: 'A 3D skeleton of a golfer with forward tilt, X-factor, pelvis rotation, and wrist speed beside it' },
-        'Range sessions',
-      ]} />
 
       <section className="sq-register" id="register" aria-labelledby="register-title">
         <div className="sq-wrap sq-register-grid">

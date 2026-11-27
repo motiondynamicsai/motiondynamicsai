@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://motiondynamics.ai/</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://motiondynamics.ai/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://motiondynamics.ai/services/analytics-platform/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://motiondynamics.ai/services/performance-lab/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://motiondynamics.ai/services/broadcast/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://motiondynamics.ai/services/api/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://motiondynamics.ai/squash/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://motiondynamics.ai/team/</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://motiondynamics.ai/team/diar-abdlkarim/</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://motiondynamics.ai/team/stuart-macgregor/</loc><lastmod>2026-11-14</lastmod></url>

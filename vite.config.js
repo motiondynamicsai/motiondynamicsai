@@ -6,7 +6,8 @@ import react from '@vitejs/plugin-react-swc';
 // and 404.html is the app too, so a mistyped address shows the site's own not-found page.
 const teamIds = [...readFileSync('src/pages/TeamRoutes.jsx', 'utf8').matchAll(/^\s+id: '([a-z-]+)',$/gm)].map((m) => m[1]);
 const movedIds = ['diar-karim', 'angel', 'melika', 'erfan']; // old profile addresses, redirected in TeamRoutes.jsx
-const routes = ['team', ...[...teamIds, ...movedIds].map((id) => `team/${id}`)];
+const serviceRoutes = [...readFileSync('src/data/services.js', 'utf8').matchAll(/^\s+to: '\/([a-z/-]+)',$/gm)].map((m) => m[1]);
+const routes = ['squash', ...serviceRoutes, 'team', ...[...teamIds, ...movedIds].map((id) => `team/${id}`)];
 function spaRoutes() {
   return {
     name: 'spa-routes',
