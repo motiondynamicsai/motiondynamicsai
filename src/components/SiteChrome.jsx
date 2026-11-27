@@ -56,7 +56,7 @@ export function MenuLinks({ onNavigate }) {
 const CONTACT = { label: 'Get in touch', to: '/#contact' };
 
 /* every page opens with the same header: the event strip over the gold mark, the wordmark and the links */
-function SiteHeader({ cta = CONTACT }) {
+function SiteHeader({ cta = CONTACT, over }) {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const location = useLocation();
@@ -75,7 +75,7 @@ function SiteHeader({ cta = CONTACT }) {
     window.addEventListener('keydown', onKey);
     return () => { html.style.overflow = ''; window.removeEventListener('keydown', onKey); };
   }, [open]);
-  return <div className="sq sq-chrome">
+  return <div className={`sq sq-chrome${over ? ' over' : ''}`}>
     <header className={`sq-bar solid-base${solid ? ' solid' : ''}${open ? ' open' : ''}`}>
       <div className="sq-notice"><BroadcastBanner /></div>
       <nav aria-label="Main">
@@ -94,10 +94,10 @@ export function Brand() {
   return <Link className="brand" to="/" aria-label="Motion Dynamics home"><img src={MotionMark} width="46" height="46" alt="" /><span>motion<span>dynamics</span></span></Link>;
 }
 
-export function Navigation({ cta }) {
+export function Navigation({ cta, over }) {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <SiteHeader cta={cta} />
+    <SiteHeader cta={cta} over={over} />
   </>;
 }
 

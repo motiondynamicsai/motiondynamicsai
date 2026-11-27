@@ -26,7 +26,7 @@ export const services = [
     line: 'Real-time analytics and 3D for live sport',
     text: 'Real-time analytics, data-led visual effects and 3D reconstructions, on air at every premium SquashTV event.',
     img: '/media/services/broadcast.webp',
-    alt: 'A squash rally rebuilt in 3D, with the broadcast picture inset',
+    alt: 'A squash rally on the U.S. Open glass court with a player’s speed and movement drawn on the floor',
   },
   {
     to: '/services/api',
@@ -35,7 +35,7 @@ export const services = [
     line: 'Our tracking inside your app',
     text: 'Our platform technology inside your product. It already powers the Teknik tennis serve app.',
     img: '/media/services/api.webp',
-    alt: 'Two players on a squash court, rebuilt as 3D skeletons from video',
+    alt: 'The Teknik app’s technique breakdown, with a score for each phase of a tennis serve',
   },
 ];
 

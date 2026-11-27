@@ -4,15 +4,23 @@ import FilmRoom from '../components/FilmRoom';
 import { CricketSection, SportPlaceholder, TileVideo, lab } from '../components/MoreSections';
 import RegisterInterest from '../components/RegisterInterest';
 import { Navigation, SiteFooter } from '../components/SiteChrome';
-import { ContactSection, PageHero, PsaEvents, Rows, usePageTitle } from '../components/SitePage';
+import { ContactSection, PageHero, PsaEvents, Rows, usePageTitle, useReveal } from '../components/SitePage';
 
 const insights = ['Shot maps & heatmaps', 'Movement tracking', 'What to work on next', 'Build your profile over time'];
 
+const matchStats = [ // one match from the film room, as the platform reports it
+  { label: 'Time in front', unit: '%', a: 51.0, b: 49.0, max: 100, digits: 1 },
+  { label: 'Distance covered', unit: ' m', a: 2716, b: 2936, max: 3200, digits: 0 },
+  { label: 'Good length', unit: '%', a: 65.0, b: 64.2, max: 100, digits: 1 },
+];
+const figure = (value, digits) => value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
 export function PlatformPage() {
   usePageTitle('Sports analytics platform · Motion Dynamics', 'Film a match on a phone or on installed cameras and get stats, shot maps and clips for every player.');
+  const main = useReveal();
   return <>
     <Navigation cta={{ label: 'Register interest', to: '/services/analytics-platform#register' }} />
-    <main id="main" className="sq md">
+    <main id="main" className="sq md" ref={main}>
       <PageHero
         tag="Sports analytics platform"
         gold="Film the match."
@@ -29,6 +37,17 @@ export function PlatformPage() {
         { title: 'Track', text: 'We follow both players and the ball through every rally. Nobody tags anything by hand.' },
         { title: 'Review', text: 'Stats, shot maps and every clip are waiting in the platform, for each player.' },
       ]} />
+
+      <section className="sq-after sq-lab md-sec" aria-labelledby="numbers-title">
+        <div className="kick">The numbers</div>
+        <h2 id="numbers-title">Every match, measured. <em>Both players, side by side.</em></h2>
+        <div className="md-stats">{matchStats.map((stat) => <div key={stat.label}>
+          <h3>{stat.label}</h3>
+          <p className="p1"><b>{figure(stat.a, stat.digits)}<small>{stat.unit}</small></b><span className="md-bar"><i style={{ width: `${(stat.a / stat.max) * 100}%` }} /></span></p>
+          <p className="p2"><b>{figure(stat.b, stat.digits)}<small>{stat.unit}</small></b><span className="md-bar"><i style={{ width: `${(stat.b / stat.max) * 100}%` }} /></span></p>
+        </div>)}</div>
+        <p className="md-key"><span className="p1">Player 1</span><span className="p2">Player 2</span>Real figures from one match in the film room.</p>
+      </section>
 
       <section className="sq-after" id="insights" aria-labelledby="insights-title">
         <div className="sq-wrap">
@@ -75,9 +94,10 @@ export function PlatformPage() {
 
 export function LabPage() {
   usePageTitle('High-performance lab · Motion Dynamics', 'Optical tracking performance labs for institutions, businesses and clubs. University-grade motion capture, set up fast at your venue.');
+  const main = useReveal();
   return <>
     <Navigation cta={{ label: 'Get in touch', to: '/services/performance-lab#contact' }} />
-    <main id="main" className="sq md">
+    <main id="main" className="sq md" ref={main}>
       <PageHero
         tag="High-performance lab"
         gold="A university-grade motion lab."
@@ -125,18 +145,19 @@ const onAir = [
 
 export function BroadcastPage() {
   usePageTitle('Broadcast services · Motion Dynamics', 'Real-time sports analytics, data-led visual effects and 3D reconstructions for live broadcast, on air at every premium SquashTV event.');
+  const main = useReveal();
   return <>
-    <Navigation cta={{ label: 'Get in touch', to: '/services/broadcast#contact' }} />
-    <main id="main" className="sq md">
+    <Navigation over cta={{ label: 'Get in touch', to: '/services/broadcast#contact' }} />
+    <main id="main" className="sq md" ref={main}>
       <PageHero
         tag="Broadcast services"
         gold="The data behind"
         white="the live broadcast."
         sub="Real-time analytics, data-led visual effects and 3D reconstructions for live sport. On air at every premium SquashTV event."
         action={{ label: 'Discuss an event', to: '/services/broadcast#contact' }}
-        caption="A rally rebuilt in 3D, beside the broadcast picture. London Squash Classic 2026."
+        immersive
       >
-        <TileVideo src="/media/services/rally-3d.mp4" poster="/media/services/rally-3d-poster.webp" label="A squash rally rebuilt in 3D: two figures and the ball on a model of the glass court, with the broadcast picture inset" />
+        <TileVideo src="/media/services/broadcast-live.mp4" poster="/media/services/broadcast-live-poster.webp" label="A squash rally on the U.S. Open glass court, with a player’s speed, movement and balance drawn on the picture" />
       </PageHero>
 
       <Rows id="deliver" tag="What we deliver" title={<>Ready while the match is still on.</>} rows={[
@@ -144,6 +165,17 @@ export function BroadcastPage() {
         { title: 'Data-led visual effects', text: 'Graphics driven by live tracking of the players and the ball, not drawn by hand.' },
         { title: '3D reconstructions', text: 'Any rally rebuilt in 3D, to replay from an angle no camera had.' },
       ]} />
+
+      <section className="sq-stack md-sec" aria-labelledby="replay-title">
+        <div className="sq-wrap sq-stack-grid">
+          <div>
+            <div className="kick">3D reconstruction</div>
+            <h2 id="replay-title">The rally, rebuilt. <em>Seen from any angle.</em></h2>
+            <p className="md-lede"><b>Both players and the ball, in 3D.</b> Fly the camera around the court, follow the ball’s path and replay the moment the broadcast cameras could not reach.</p>
+          </div>
+          <div className="md-pic"><TileVideo src="/media/services/replay-3d.mp4" poster="/media/services/replay-3d-poster.webp" label="A 3D replay of a squash rally: two players on a glass court, the camera circling as the ball’s path is traced" /></div>
+        </div>
+      </section>
 
       <section className="sq-after sq-lab md-sec" aria-labelledby="onair-title">
         <div className="kick">On air</div>
@@ -165,20 +197,40 @@ export function BroadcastPage() {
   </>;
 }
 
+const serve = [ // the four phases and scores on the Teknik screen shown beside them
+  { phase: 'Stance', key: 'stance', score: 85, at: '00:02' },
+  { phase: 'Toss', key: 'toss', score: 54, at: '00:03' },
+  { phase: 'Forward swing', key: 'forward_swing', score: 57, at: '00:03' },
+  { phase: 'Follow through', key: 'follow_through', score: 27, at: '00:04' },
+];
+const beyond = [
+  { img: '/media/services/platform.webp', title: 'Squash', text: 'Every rally, shot and bounce in a match, with the stats for both players.', alt: 'The squash film room, with a match filtered to one player’s errors' },
+  { img: '/media/cricket/cricket-live-session.webp', title: 'Cricket', text: 'Each ball in the nets scored as it is faced: head and balance, control and bat speed.', alt: 'The live batting dashboard from a net session, with scores for each delivery' },
+  { img: '/media/golf/golf-swing-strobe.webp', title: 'Golf', text: 'The full swing captured frame by frame, with every club position.', alt: 'A strobe of one golf swing, every club position layered over the player' },
+];
+
 export function ApiPage() {
   usePageTitle('API service · Motion Dynamics', 'The Motion Dynamics tracking platform as an API for third-party apps. It already powers the Teknik tennis serve app.');
+  const main = useReveal();
   return <>
     <Navigation cta={{ label: 'Get in touch', to: '/services/api#contact' }} />
-    <main id="main" className="sq md">
+    <main id="main" className="sq md" ref={main}>
       <PageHero
         tag="API service"
         gold="Our tracking."
         white="Inside your app."
-        sub="The technology behind our own platform, available to yours. Send us video and get player, ball and movement data back."
+        sub="The technology behind our own platform, available to yours. Teknik uses it to score every phase of a tennis serve from one phone video."
         action={{ label: 'Talk to us about the API', to: '/services/api#contact' }}
-        caption="Two players rebuilt in 3D from match video."
+        trust={{ lead: 'Powering', items: ['Teknik Tennis Serve'] }}
+        inset
       >
-        <TileVideo src="/media/template/assets/reconstruction-3d.mp4" poster="/media/template/assets/reconstruction-3d-poster.jpg" label="Two squash players rebuilt as 3D skeletons, moving on a model of the court" />
+        <div className="md-api">
+          <img className="md-api-phone" src="/media/services/teknik-app.webp" alt="The Teknik app’s technique breakdown, with a score for stance, toss, forward swing and follow through" width="590" height="1280" fetchpriority="high" />
+          <div className="md-code" aria-label="An illustrative API response for one serve">
+            <div className="md-code-bar"><i /><i /><i /><span>serve analysis</span><em>Illustrative response</em></div>
+            <pre><code>{'{\n  '}<u>"sport"</u>{': '}<b>"tennis"</b>{',\n  '}<u>"action"</u>{': '}<b>"serve"</b>{',\n  '}<u>"phases"</u>{': [\n'}{serve.map((item, i) => <span key={item.key}>{'    { '}<u>"name"</u>{': '}<b>"{item.key}"</b>{', '}<u>"score"</u>{': '}<mark>{item.score}</mark>{' }'}{i < serve.length - 1 ? ',' : ''}{'\n'}</span>)}{'  ]\n}'}</code></pre>
+          </div>
+        </div>
       </PageHero>
 
       <Rows id="flow" tag="How it works" title={<>Video in. <em>Data out.</em></>} rows={[
@@ -190,12 +242,30 @@ export function ApiPage() {
       <section className="sq-stack md-sec" aria-labelledby="teknik-title">
         <div className="sq-wrap sq-stack-grid">
           <div>
-            <div className="kick">In use</div>
+            <div className="kick">In use · Teknik</div>
             <h2 id="teknik-title">Teknik Tennis Serve. <em>Powered by our platform.</em></h2>
-            <p className="md-lede"><b>One phone video of a serve.</b> Teknik scores each phase, from stance to follow through, on measurements from our tracking.</p>
+            <p className="md-lede"><b>One phone video of a serve.</b> Our tracking measures the movement. Teknik turns it into a score for each phase, the moment to watch back and what to work on next.</p>
+            <ul className="md-points">
+              <li><b>A score for every phase</b> Stance, toss, forward swing and follow through</li>
+              <li><b>Video highlights</b> Jump straight to the frame each phase happens</li>
+              <li><b>Coaching feedback</b> What the player is doing well, and what to fix</li>
+            </ul>
           </div>
-          <div className="md-pic md-phone"><img src="/media/services/teknik-app.webp" alt="The Teknik app’s technique breakdown, with a score for stance, toss, forward swing and follow through" width="590" height="1280" loading="lazy" decoding="async" /></div>
+          <div className="md-pic md-score">
+            <div className="md-score-head"><span>Serve technique breakdown</span><em>Scores from the Teknik app</em></div>
+            {serve.map((item) => <div className="md-score-row" key={item.key}>
+              <b>{item.score}</b>
+              <span>{item.phase}<small>view {item.at}</small></span>
+              <span className="md-bar"><i style={{ width: `${item.score}%` }} /></span>
+            </div>)}
+          </div>
         </div>
+      </section>
+
+      <section className="sq-after md-sec" aria-labelledby="beyond-title">
+        <div className="kick">Beyond tennis</div>
+        <h2 id="beyond-title">The same API. <em>Every sport we track.</em></h2>
+        <div className="md-svc-grid three">{beyond.map((item) => <article key={item.title}><img src={item.img} alt={item.alt} loading="lazy" decoding="async" /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
       </section>
 
       <ContactSection
