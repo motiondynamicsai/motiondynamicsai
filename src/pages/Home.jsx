@@ -5,7 +5,7 @@ import { TileVideo } from '../components/MoreSections';
 import { services } from '../data/services';
 
 export default function Home() {
-  usePageTitle('Motion Dynamics · Sports video into player data', 'Motion Dynamics turns sports video into player data: an analytics platform for players and coaches, high-performance labs, live broadcast services and an API for other apps.');
+  usePageTitle('Motion Dynamics | The Future of Performance Analysis', 'AI-powered video analysis for athletes, coaches and broadcasters. The technology behind professional squash analytics, now available to junior players.');
   const main = useReveal();
   return <>
     <Navigation over />
