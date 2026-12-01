@@ -368,17 +368,29 @@
 .events b{font-weight:600}
 .events span{font-family:var(--mono);font-size:12px;color:var(--mute-ink);letter-spacing:.04em}
 @media (max-width:760px){.events{grid-template-columns:1fr}}
-.api-pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
-.api-pair .phone{width:clamp(150px,16vw,220px);border-radius:24px;box-shadow:0 30px 60px -30px rgba(16,16,16,.5)}
+/* API hero: the Teknik screen in a phone frame, overlapping the response it is built from */
+.api-pair{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);align-items:center;padding:clamp(24px,3vw,40px);border-radius:var(--r-lg);background:url(/brand/gradient-02-960.webp) center/cover}
+.api-pair::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(248,246,244,.5)}
+.api-pair .device{position:relative;z-index:1;display:block;margin-right:-64px;padding:8px;border-radius:38px;background:var(--ink);box-shadow:0 40px 70px -30px rgba(16,16,16,.55),0 0 0 1px rgba(255,255,255,.08) inset}
+.api-pair .device img{width:100%;height:auto;border-radius:30px}
+.api-pair .code{box-shadow:0 30px 60px -36px rgba(16,16,16,.5)}
+.api-pair .code-bar,.api-pair .code pre{padding-left:80px}
+.api-pair .code pre{padding-block:20px 24px}
+/* stacked wherever the panel is too narrow for both side by side */
+@media (max-width:560px),(min-width:901px) and (max-width:1200px){
+  .api-pair{grid-template-columns:1fr;justify-items:center;gap:20px}
+  .api-pair .device{width:210px;margin-right:0}
+  .api-pair .code{width:100%}
+  .api-pair .code-bar,.api-pair .code pre{padding-left:16px}
+}
 .code{overflow:hidden;border-radius:var(--r);background:var(--ink);color:#EDEAE6;font-family:var(--mono);font-size:13px;line-height:1.65}
-.code-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--rule-ink);font-size:11.5px;color:var(--mute-ink)}
+.code-bar{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:10px 14px;border-bottom:1px solid var(--rule-ink);font-size:11.5px;color:var(--mute-ink)}
 .code-bar i{width:9px;height:9px;border-radius:50%;background:#3a3836}
 .code-bar em{margin-left:auto;font-style:normal}
 .code pre{margin:0;padding:16px;overflow-x:auto}
 .code u{text-decoration:none;color:#9DD3F2}
 .code b{font-weight:400;color:#FFB4AF}
 .code mark{background:none;color:var(--coral)}
-@media (max-width:560px){.api-pair{grid-template-columns:1fr}.api-pair .phone{width:180px}}
 .scores{padding:20px;border-radius:var(--r);background:var(--white);border:1px solid var(--rule)}
 .scores-head{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--rule);font-weight:600}
 .scores-head em{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--mute)}
