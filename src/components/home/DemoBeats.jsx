@@ -115,7 +115,7 @@ export default function DemoBeats() {
     <div className="beat-tabs" role="tablist" aria-label="How we analyse a rally" onKeyDown={onKey}>
       {BEATS.map((item, i) => <button key={item.id} ref={(el) => { tabs.current[i] = el; }} id={`beat-tab-${item.id}`} type="button" role="tab"
         aria-selected={i === index} aria-controls="beat-panel" tabIndex={i === index ? 0 : -1} onClick={() => go(i)}>
-        <span className="n">0{i + 1}</span><b>{item.label}</b>
+        <b>{item.label}</b>
         <span className="bar-fill" aria-hidden="true"><i ref={(el) => { fills.current[i] = el; }} /></span>
       </button>)}
     </div>
