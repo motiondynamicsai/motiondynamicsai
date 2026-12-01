@@ -28,22 +28,22 @@ export default function BookingInterest() {
   };
 
   if (status === 'done') {
-    return <div className="sq-form is-done" role="status" tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })}>
+    return <div className="form is-done" role="status" tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })}>
       <strong>Thanks{name ? `, ${name}` : ''}. We’ll email you when bookings open.</strong>
       <p>We only use these details to arrange the match analysis.</p>
     </div>;
   }
 
-  return <form className="sq-form" onSubmit={submit} aria-label={`${event.name} match analysis`}>
-    <div className="sq-fields">
-      <label className="sq-field"><span>Your name <span className="hint">(parent or guardian)</span></span><input id={`${id}-name`} name="name" type="text" autoComplete="name" autoCapitalize="words" placeholder="Your name" required /></label>
-      <label className="sq-field"><span>Your email</span><input id={`${id}-email`} name="email" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck="false" placeholder="Your email" required /></label>
-      <label className="sq-field"><span>Player’s name</span><input id={`${id}-player`} name="player" type="text" autoComplete="off" autoCapitalize="words" placeholder="As entered for the tournament" required /></label>
-      <label className="sq-field"><span>Fixture <span className="hint">(optional)</span></span><input id={`${id}-fixture`} name="fixture" type="text" autoComplete="off" placeholder="Age group or match, if the draw is out" /></label>
-      <button className="sq-btn" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Tell me when bookings open'}</button>
+  return <form className="form" onSubmit={submit} aria-label={`${event.name} match analysis`}>
+    <div className="form-fields">
+      <label className="form-field"><span>Your name <span className="hint">(parent or guardian)</span></span><input id={`${id}-name`} name="name" type="text" autoComplete="name" autoCapitalize="words" placeholder="Your name" required /></label>
+      <label className="form-field"><span>Your email</span><input id={`${id}-email`} name="email" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck="false" placeholder="Your email" required /></label>
+      <label className="form-field"><span>Player’s name</span><input id={`${id}-player`} name="player" type="text" autoComplete="off" autoCapitalize="words" placeholder="As entered for the tournament" required /></label>
+      <label className="form-field"><span>Fixture <span className="hint">(optional)</span></span><input id={`${id}-fixture`} name="fixture" type="text" autoComplete="off" placeholder="Age group or match, if the draw is out" /></label>
+      <button className="form-btn" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Tell me when bookings open'}</button>
     </div>
     {status === 'error'
-      ? <p className="sq-form-note is-error" role="alert">That didn’t go through. Please try again, or email <a href={`mailto:contact@motiondynamics.ai?subject=${encodeURIComponent(`${event.name} match analysis`)}`}>contact@motiondynamics.ai</a>.</p>
-      : <p className="sq-form-note">No payment now. If the draw isn’t out yet, we’ll match your booking to it once it is.</p>}
+      ? <p className="form-note is-error" role="alert">That didn’t go through. Please try again, or email <a href={`mailto:contact@motiondynamics.ai?subject=${encodeURIComponent(`${event.name} match analysis`)}`}>contact@motiondynamics.ai</a>.</p>
+      : <p className="form-note">No payment now. If the draw isn’t out yet, we’ll match your booking to it once it is.</p>}
   </form>;
 }

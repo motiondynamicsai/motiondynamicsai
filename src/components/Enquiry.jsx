@@ -25,18 +25,18 @@ export default function Enquiry({ topic = 'General enquiry', button = 'Send enqu
   };
 
   if (status === 'done') {
-    return <div className="sq-form sq-form-panel is-done" role="status" tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })}>
+    return <div className="form is-done" role="status" tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })}>
       <div><strong>Thanks{name ? `, ${name}` : ''}. Your message is with us.</strong><p>We’ll reply to the email address you gave.</p></div>
     </div>;
   }
 
-  return <form className="sq-form sq-form-panel" onSubmit={submit} aria-label="Get in touch">
-    <div className="sq-fields">
-      <label className="sq-field"><span>Name</span><input id={`${id}-name`} name="name" type="text" autoComplete="name" autoCapitalize="words" enterKeyHint="next" placeholder="Your name" required /></label>
-      <label className="sq-field"><span>Email</span><input id={`${id}-email`} name="email" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck="false" enterKeyHint="next" placeholder="Your email" required /></label>
-      <label className="sq-field"><span>Message</span><textarea id={`${id}-message`} name="message" rows="4" placeholder={prompt} /></label>
-      <button className="sq-btn solid" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : button}</button>
+  return <form className="form" onSubmit={submit} aria-label="Get in touch">
+    <div className="form-fields">
+      <label className="form-field"><span>Name</span><input id={`${id}-name`} name="name" type="text" autoComplete="name" autoCapitalize="words" enterKeyHint="next" placeholder="Your name" required /></label>
+      <label className="form-field"><span>Email</span><input id={`${id}-email`} name="email" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck="false" enterKeyHint="next" placeholder="Your email" required /></label>
+      <label className="form-field"><span>Message</span><textarea id={`${id}-message`} name="message" rows="4" placeholder={prompt} /></label>
+      <button className="form-btn" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : button}</button>
     </div>
-    {status === 'error' && <p className="sq-form-note is-error" role="alert">That didn’t go through. Please try again, or email <a href={`mailto:contact@motiondynamics.ai?subject=${encodeURIComponent(topic)}`}>contact@motiondynamics.ai</a>.</p>}
+    {status === 'error' && <p className="form-note is-error" role="alert">That didn’t go through. Please try again, or email <a href={`mailto:contact@motiondynamics.ai?subject=${encodeURIComponent(topic)}`}>contact@motiondynamics.ai</a>.</p>}
   </form>;
 }

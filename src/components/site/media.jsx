@@ -28,26 +28,28 @@ export function useReveal() {
   return ref;
 }
 
-// Muted loop: the file is fetched as it nears the screen and plays only while visible.
-// Reduced motion or Save-Data keeps the poster.
+// Muted loop: the file is fetched as it nears the screen and plays whenever it is visible, including the
+// moment it mounts already on screen (e.g. when a sport is picked). Reduced motion or Save-Data keeps the poster.
 export function LoopVideo({ src, poster, label, className, fit }) {
   const video = useRef(null);
   useEffect(() => {
     const el = video.current;
     if (!el || prefersStill() || savesData()) return undefined;
-    let loaded = false;
+    let visible = false;
+    const sync = () => {
+      if (visible && el.src && !document.hidden) el.play().catch(() => {}); // a refused autoplay leaves the poster
+      else el.pause();
+    };
     const near = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || loaded) return;
-      loaded = true;
+      if (!entry.isIntersecting || el.src) return;
       el.src = src;
       near.disconnect();
+      sync();
     }, { rootMargin: '600px 0px' });
-    const seen = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && loaded && !document.hidden) el.play().catch(() => {}); // a refused autoplay leaves the poster
-      else el.pause();
-    }, { threshold: 0.2 });
+    const seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.2 });
     near.observe(el); seen.observe(el);
-    return () => { near.disconnect(); seen.disconnect(); el.pause(); };
+    document.addEventListener('visibilitychange', sync);
+    return () => { near.disconnect(); seen.disconnect(); document.removeEventListener('visibilitychange', sync); el.pause(); };
   }, [src]);
   return <video ref={video} className={className} poster={poster} muted loop playsInline preload="none" disablePictureInPicture
     aria-label={label} role={label ? 'img' : undefined} aria-hidden={label ? undefined : true} style={fit ? { objectFit: fit } : undefined} />;

@@ -37,13 +37,13 @@ function Section({ id, kick, title, lede, tone = '', children }) {
 export function PlatformPage() {
   usePageMeta('Sports analytics platform · Motion Dynamics', 'Turn footage from a phone or venue camera into player stats, shot maps and actionable insights to improve your game.');
   const root = useReveal();
-  return <SitePage cta={{ label: 'Register interest', to: '/services/analytics-platform#register' }}>
+  return <SitePage cta={{ label: 'Register interest', to: '/services/analytics-platform#founding-offer' }}>
     <div ref={root}>
       <PageHero
         kick="Sports analytics platform"
-        title={<>Film the match. <span className="hl">Get the stats.</span></>}
+        title={<>Film a match, <span className="hl">get the stats.</span></>}
         lede="Turn footage from a phone or venue camera into player stats, shot maps and actionable insights to improve your game."
-        action={{ label: 'Register interest', to: '/services/analytics-platform#register' }}
+        action={{ label: 'Register interest', to: '/services/analytics-platform#founding-offer' }}
         secondary={{ label: 'See it on a pro rally', to: '/squash' }}
         tag="Film room"
       >
@@ -51,13 +51,13 @@ export function PlatformPage() {
           label="The film room: a coach filters a match to one player’s unforced errors and plays each clip back to back" fit="contain" />
       </PageHero>
 
-      <Steps id="how" kick="How it works" title={<>One camera in. <em>A full match report out.</em></>} steps={[
+      <Steps id="how" kick="How it works" title="From one camera to a full match report." steps={[
         { title: 'Film', text: 'Record the match on a phone, or let the cameras installed at your venue do it.' },
         { title: 'Track', text: 'We follow both players and the ball through every rally. Nobody tags anything by hand.' },
         { title: 'Review', text: 'Stats, shot maps and every clip are waiting in the platform, for each player.' },
       ]} />
 
-      <Section id="numbers" kick="The numbers" title={<>Every match, measured. <em>Both players, side by side.</em></>} tone="ink">
+      <Section id="numbers" kick="The numbers" title="Both players, measured side by side." tone="ink">
         <div className="stats">{matchStats.map((stat) => <div key={stat.label} data-rv>
           <h3>{stat.label}</h3>
           <p className="p1"><b>{figure(stat.a, stat.digits)}<small>{stat.unit}</small></b><span className="meter"><i style={{ width: `${(stat.a / stat.max) * 100}%` }} /></span></p>
@@ -66,15 +66,15 @@ export function PlatformPage() {
         <p className="key" data-rv><span>Player 1</span><span className="p2">Player 2</span>Real figures from one match in the film room.</p>
       </Section>
 
-      <Feature id="squash" kick="Squash · live on the PSA World Tour" title={<>Proven on the pro tour. <em>Now for juniors, parents and coaches.</em></>}
-        lede="Shot maps and heatmaps, movement tracking, what to work on next, and a profile that builds over time."
+      <Feature id="squash" kick="Squash · live on the PSA World Tour" title="Used on the pro tour, now open to juniors and their coaches."
+        lede="Shot maps, movement tracking and clear next steps, building into a player profile over time."
         action={{ label: 'See it on a pro rally', to: '/squash' }} tone="white">
         <LoopVideo className="fill" src="/media/home/sport-squash.mp4" poster="/media/home/sport-squash-poster.webp" fit="contain"
           label="A pro squash match labelled as it is played: ball path, both players, every shot and bounce" />
       </Feature>
 
-      <Section id="cricket" kick="Cricket · in the nets" title={<>Feedback on every ball. <em>Before the next one.</em></>}
-        lede="Every delivery is logged as it is faced, with head and balance, control and bat speed on screen for the coach.">
+      <Section id="cricket-nets" kick="Cricket · in the nets" title="Feedback on every ball in the nets."
+        lede="Each delivery is scored as it’s faced, so the coach sees head position, balance and bat speed straight away.">
         <Pics n={3} items={[
           { img: '/media/cricket/cricket-live-session.webp', title: 'Batting dashboard', text: 'Scores for each delivery, a pose overlay and a phase strip.', alt: 'The live batting dashboard from a net session, with scores for each delivery, a pose overlay and a phase strip' },
           { img: '/media/cricket/cricket-ball-tracking.webp', title: 'Side-on ball tracking', text: 'The ball followed from the bowler to the bat, and where it met the bat.', alt: 'A net session filmed side-on with the ball circled and its path traced down the pitch' },
@@ -82,7 +82,7 @@ export function PlatformPage() {
         ]} />
       </Section>
 
-      <Section id="golf" kick="Golf · in development" title={<>The full swing. <em>Frame by frame, in 3D.</em></>} tone="white"
+      <Section id="golf-swing" kick="Golf · in development" title="The golf swing in 3D." tone="white"
         lede="Step through one swing and see the golfer’s rotation through impact.">
         <Pics n={3} items={[
           { img: '/media/golf/golf-swing-strobe.webp', video: '/media/golf/golf-swing-strobe.mp4', title: 'Swing capture', text: 'Every club position layered over the player.', alt: 'A strobe of one golf swing, every club position layered over the player' },
@@ -91,14 +91,14 @@ export function PlatformPage() {
         ]} />
       </Section>
 
-      <section className="sec sand" id="register" aria-labelledby="register-title">
+      <section className="sec sand" id="founding-offer" aria-labelledby="register-title">
         <div className="wrap contact-grid">
           <div>
             <p className="kick" data-rv>Founding offer</p>
             <h2 className="h2" id="register-title" data-rv style={{ marginTop: 18 }}>Register your interest.</h2>
-            <p className="lede" data-rv><b>One match analysed free</b>, and <b>50% off</b> when we launch. Just your name and email. Nothing to pay.</p>
+            <p className="lede" data-rv>Leave your name and email to claim the founding offer.</p>
           </div>
-          <div data-rv><RegisterInterest variant="panel" source="analytics-platform-page" /></div>
+          <div data-rv><RegisterInterest variant="panel" source="analytics-platform-page" skin="site" /></div>
         </div>
       </section>
     </div>
@@ -128,14 +128,14 @@ export function LabPage() {
         <img className="fill" src="/media/lab/lab-projected-lines.webp" alt="An athlete on six force plates inside a projected test zone, under a ceiling truss of tracking cameras" width="1600" height="907" fetchpriority="high" />
       </PageHero>
 
-      <Steps id="build" kick="What we build" title={<>The whole lab. <em>Designed, installed and calibrated.</em></>} steps={[
+      <Steps id="build" kick="What we build" title="We design, install and calibrate the whole lab." steps={[
         { title: 'Optical tracking', text: 'Cameras on a ceiling truss capture the whole body in 3D, with markers only when a test needs them.' },
         { title: 'Force plates', text: 'Set flush with the floor under the capture zone, so athletes move as they do in play.' },
         { title: 'Live analysis', text: 'Joint angles, speeds and force traces on screen as each rep lands.' },
         { title: 'Fast to set up', text: 'One room or several sites. Every lab runs the same system, so we can build yours quickly.' },
       ]} />
 
-      <Section id="inside" kick="Inside the lab" title={<>Built around the athlete. <em>Every team baselined each season.</em></>} lede="Images are concept renders.">
+      <Section id="inside" kick="Inside the lab" title="What your athletes will use." lede="Images are concept renders.">
         <Pics n={4} items={lab} />
       </Section>
 
@@ -173,8 +173,8 @@ export function BroadcastPage() {
         { title: '3D reconstructions', text: 'Any rally rebuilt in 3D, to replay from an angle no camera had.' },
       ]} />
 
-      <Feature id="replay" kick="3D reconstruction" title={<>The rally, rebuilt. <em>Seen from any angle.</em></>} flip
-        lede="Both players and the ball in 3D. Fly the camera around the court, follow the ball’s path and replay the moment the broadcast cameras could not reach.">
+      <Feature id="replay" kick="3D reconstruction" title="Replay any rally from any angle." flip
+        lede="We rebuild both players and the ball in 3D, so you can move the camera anywhere and show what the broadcast cameras missed.">
         <LoopVideo className="fill" src="/media/services/replay-3d.mp4" poster="/media/services/replay-3d-poster.webp"
           label="A 3D replay of a squash rally: two players on a glass court, the camera circling as the ball’s path is traced" />
       </Feature>
@@ -183,7 +183,7 @@ export function BroadcastPage() {
         <Pics items={onAir} />
       </Section>
 
-      <Section id="proof" kick="On the PSA World Tour" title="The tracking behind PSA coverage." tone="ink">
+      <Section id="psa-tour" kick="On the PSA World Tour" title="The tracking behind PSA coverage." tone="ink">
         <div className="events" data-rv>{psaEvents.map((item) => <div key={item.name}><b>{item.name}</b><span>{item.note}</span></div>)}</div>
       </Section>
 
@@ -222,7 +222,7 @@ export function ApiPage() {
     <div ref={root}>
       <PageHero
         kick="API service"
-        title={<>Our tracking. <span className="hl">Inside your app.</span></>}
+        title={<>Add our tracking <span className="hl">to your app.</span></>}
         lede="Give players feedback on their technique inside your app. Teknik uses our tracking to break a tennis serve into phases and show players where to focus."
         action={{ label: 'Talk to us about the API', to: '/services/api#contact' }}
         bare
@@ -230,14 +230,14 @@ export function ApiPage() {
         <ApiHero />
       </PageHero>
 
-      <Steps id="flow" kick="How it works" title={<>Video in. <em>Data out.</em></>} steps={[
+      <Steps id="flow" kick="How it works" title="Send us video, get data back." steps={[
         { title: 'Your app sends video', text: 'A clip from a phone, a fixed camera or a match feed.' },
         { title: 'Our platform tracks it', text: 'Players, ball and body movement, frame by frame.' },
         { title: 'Your app gets the data', text: 'Positions, events and metrics, ready to show your users in your own design.' },
       ]} />
 
-      <Feature id="teknik" kick="In use · Teknik" title={<>Teknik Tennis Serve. <em>Powered by our platform.</em></>} raw
-        lede="One phone video of a serve. Our tracking measures the movement. Teknik turns it into a score for each phase, the moment to watch back and what to work on next.">
+      <Feature id="teknik" kick="In use · Teknik" title="Teknik’s serve analysis runs on our tracking." raw
+        lede="Players film a serve on their phone. We measure the movement, and Teknik turns it into a score for each phase and what to work on next.">
         <div className="scores">
           <img src="/brand/lockup-tennis-black.svg" alt="Motion Dynamics Tennis" width="140" height="49" style={{ height: 40, width: 'auto', marginBottom: 18 }} />
           <div className="scores-head"><span>Serve technique breakdown</span><em>Scores from the Teknik app</em></div>
@@ -249,11 +249,11 @@ export function ApiPage() {
         </div>
       </Feature>
 
-      <Section id="beyond" kick="Beyond tennis" title={<>The same API. <em>Every sport we track.</em></>} tone="white">
+      <Section id="beyond" kick="Beyond tennis" title="The same API works for every sport we track." tone="white">
         <Pics items={beyond} />
       </Section>
 
-      <Contact kick="Build on our platform" title="Build on our platform." lede="Tell us what your app does. We’ll show you what our tracking can add to it."
+      <Contact kick="Build on our platform" title="Build on our platform." lede="Tell us what your app does and we’ll show you what our tracking can add."
         topic="API service" prompt="Your app, your sport and what you want to measure" />
     </div>
   </SitePage>;

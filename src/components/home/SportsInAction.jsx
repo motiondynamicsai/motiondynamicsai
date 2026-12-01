@@ -17,14 +17,14 @@ const SPORTS = [
     id: 'golf', name: 'Golf', status: 'In development',
     q: 'How far do the hips turn through impact?',
     text: 'Step through one swing, frame by frame, and see the golfer’s rotation in 3D.',
-    link: { label: 'Preview the swing', to: '/services/analytics-platform#golf' },
+    link: { label: 'Preview the swing', to: '/services/analytics-platform#golf-swing' },
     cap: ['Swing strobe · 3D swing model', 'In development'],
   },
   {
     id: 'cricket', name: 'Cricket', status: 'In the nets',
     q: 'Where was the batter’s head at contact?',
     text: 'Follow a delivery in the nets and use the batting dashboard to review balance and bat speed.',
-    link: { label: 'See the batting analysis', to: '/services/analytics-platform#cricket' },
+    link: { label: 'See the batting analysis', to: '/services/analytics-platform#cricket-nets' },
     cap: ['Side-on ball trace · Batting dashboard', 'Net session'],
   },
 ];
@@ -61,8 +61,8 @@ export default function SportsInAction() {
     <div className="wrap">
       <div className="sec-head split">
         <p className="kick" data-rv>Sports in action</p>
-        <h2 className="h2" id="sports-title" data-rv>One way of seeing. <em>Three sports.</em></h2>
-        <p className="lede" data-rv>Pick a sport and see a real piece of analysis, filmed on court, on the range and in the nets.</p>
+        <h2 className="h2" id="sports-title" data-rv>See it in squash, golf and cricket.</h2>
+        <p className="lede" data-rv>Pick a sport to watch real analysis.</p>
       </div>
       <div className="sports-grid">
         <div className="sport-tabs" data-rv>{SPORTS.map((item) => {

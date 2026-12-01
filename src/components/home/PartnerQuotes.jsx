@@ -7,7 +7,7 @@ export default function PartnerQuotes() {
     <div className="wrap">
       <div className="sec-head">
         <p className="kick" data-rv>In our partners’ words</p>
-        <h2 className="h2" id="quotes-title" data-rv>From the people <em>who have used it.</em></h2>
+        <h2 className="h2" id="quotes-title" data-rv>What our partners say.</h2>
       </div>
       <div className="quotes">{visibleQuotes.map((quote) => <figure key={quote.id} className="quote" data-rv>
         <p className="kick">{quote.sector}{!quote.cleared && <span className="chip warn">Uncleared · dev only</span>}</p>
