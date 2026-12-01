@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { RouteScroll } from './components/SiteChrome';
+import RouteScroll from './components/site/RouteScroll';
 import Home from './pages/Home';
 import './styles/site.css';
 

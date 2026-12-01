@@ -86,8 +86,8 @@
 .svc>button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;font:inherit;font-weight:500}
 .svc>button svg{width:16px;height:16px;transition:transform .25s var(--ease)}
 .svc.open>button svg{transform:rotate(180deg)}
-.svc-drop{position:absolute;left:-24px;top:100%;padding-top:14px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}
-.svc.open .svc-drop{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .25s var(--ease)}
+.svc-drop{position:absolute;left:50%;top:100%;padding-top:14px;visibility:hidden;opacity:0;transform:translate(-50%,-6px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}
+.svc.open .svc-drop{visibility:visible;opacity:1;transform:translate(-50%,0);transition:opacity .2s,transform .25s var(--ease)}
 .svc-panel{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:600px;padding:10px;border:1px solid var(--rule);border-radius:var(--r);background:var(--white);box-shadow:0 24px 60px -24px rgba(16,16,16,.28)}
 .svc-panel a{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;padding:10px;border-radius:10px;transition:background .2s}
 .svc-panel a:hover{background:var(--paper)}
@@ -118,6 +118,7 @@
 }
 
 /* phone booking button, once the strip has scrolled away */
+.menu-open .dock{display:none}
 .dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:38;display:none;animation:dock-in .35s var(--ease)}
 .dock .btn{width:100%;min-height:52px;box-shadow:0 14px 30px -12px rgba(16,16,16,.45)}
 @keyframes dock-in{from{opacity:0;transform:translateY(16px)}}
@@ -337,6 +338,7 @@
 .pics figcaption span{display:block;margin-top:6px;font-size:15.5px;color:var(--mute)}
 .ink .pics figcaption span{color:var(--mute-ink)}
 .pics .soon{position:relative}
+.pics .blank{aspect-ratio:4/3;border-radius:var(--r-sm);background:url(/brand/gradient-02-960.webp) center/cover}
 .pics .soon .chip{position:absolute;left:10px;top:10px;background:rgba(16,16,16,.72);border-color:transparent;color:#fff}
 @media (max-width:860px){.pics{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.pics{grid-template-columns:1fr}}

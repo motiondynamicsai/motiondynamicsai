@@ -4,7 +4,7 @@ import { FiMenu, FiRotateCw, FiX } from 'react-icons/fi';
 import { mountSquashStage } from '../lib/squashStage';
 import FilmRoom from './FilmRoom';
 import RegisterInterest from './RegisterInterest';
-import { BarLinks, BroadcastBanner, MdMark, MenuLinks, PageFooter } from './SiteChrome';
+import { BANNER_TO, BarLinks, BrandMark, BroadcastBanner, MenuLinks, PageFooter } from './SiteChrome';
 import { psaEvents } from '../data/services';
 import './SquashLanding.css';
 
@@ -90,9 +90,9 @@ export default function SquashLanding() {
   return <div className="sq" ref={root}>
     <a className="sq-skip" href="#register">Skip to register</a>
     <header ref={bar} className={`sq-bar${solid ? ' solid' : ''}${playing ? ' live' : ''}${menu ? ' open' : ''}`}>
-      <div className="sq-notice"><BroadcastBanner /></div>
+      <div className="sq-notice"><BroadcastBanner to={BANNER_TO} /></div>
       <nav aria-label="Main">
-        <Link className="sq-brand" to="/" aria-label="Motion Dynamics home"><MdMark /><span><b>motion</b> <i>dynamics</i></span></Link>
+        <Link className="sq-brand" to="/" aria-label="Motion Dynamics home"><BrandMark /></Link>
         <div className="sq-links"><BarLinks /><a className="cta" href="#register" onClick={scrollToRegister}>Register interest</a><button ref={menuBtn} className="sq-menu-btn" type="button" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="sq-menu" onClick={() => (menu ? closeMenu() : setMenu(true))}>{menu ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}</button></div>
       </nav>
       <div className="sq-menu" id="sq-menu" ref={menuEl} hidden={!menu} onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>

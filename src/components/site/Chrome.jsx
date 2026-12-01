@@ -61,14 +61,17 @@ function Header({ cta }) {
     setMenuTop(bar.current?.getBoundingClientRect().bottom ?? null);
     const html = document.documentElement;
     html.style.overflow = 'hidden';
+    html.classList.add('menu-open');
     const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
     window.addEventListener('keydown', onKey);
-    return () => { html.style.overflow = ''; window.removeEventListener('keydown', onKey); };
+    return () => { html.style.overflow = ''; html.classList.remove('menu-open'); window.removeEventListener('keydown', onKey); };
   }, [open]);
   const here = (to) => (location.pathname === to ? 'page' : undefined);
   const close = () => setOpen(false);
 
-  return <header ref={bar} className={`bar${solid ? ' solid' : ''}`}>
+  // the menu sits beside the header, not inside it: the header's backdrop blur would trap a fixed child
+  return <>
+  <header ref={bar} className={`bar${solid ? ' solid' : ''}`}>
     <nav className="wrap" aria-label="Main">
       <Link className="home" to="/" aria-label="Motion Dynamics home"><Lockup /></Link>
       <div className="links">
@@ -81,6 +84,7 @@ function Header({ cta }) {
         </button>
       </div>
     </nav>
+  </header>
     {open && <div className="menu" id="site-menu" style={menuTop != null ? { top: menuTop } : undefined}>
       <h2>Services</h2>
       {services.map((item) => <Link key={item.to} to={item.to} onClick={close}>{item.name}<FiArrowRight aria-hidden="true" /></Link>)}
@@ -90,7 +94,7 @@ function Header({ cta }) {
       <Link className="btn" to={cta.to} onClick={close}>{cta.label}</Link>
       {!event.closed && <Link className="btn coral ev" to={eventPath} onClick={close}>{event.short} · {eventLabel}</Link>}
     </div>}
-  </header>;
+  </>;
 }
 
 function Footer() {
