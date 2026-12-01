@@ -76,9 +76,9 @@ export function EventPage() {
             : <BookingInterest />}</div>
         </div>
         <div className="wrap flow" style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
-          <div data-rv><span className="mono">01 · Before the match</span><b>Pick the player and fixture</b><p>Courts, dates, price per match and delivery time shown before you pay.</p></div>
-          <div data-rv><span className="mono">02 · On the day</span><b>We film and track the match</b><p>The same tracking seen on SquashTV, on the covered courts.</p></div>
-          <div data-rv><span className="mono">03 · After</span><b>Video and report on your phone</b><p>A confirmation email with how to open your footage and report.</p></div>
+          <div data-rv><span className="mono">Before the match</span><b>Pick the player and fixture</b><p>Courts, dates, price per match and delivery time shown before you pay.</p></div>
+          <div data-rv><span className="mono">On the day</span><b>We film and track the match</b><p>The same tracking seen on SquashTV, on the covered courts.</p></div>
+          <div data-rv><span className="mono">After the match</span><b>Video and report on your phone</b><p>A confirmation email with how to open your footage and report.</p></div>
         </div>
       </section>
     </div>

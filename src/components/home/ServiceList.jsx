@@ -11,7 +11,6 @@ export default function ServiceList() {
         <p className="lede" data-rv>For coaches, venues, broadcasters and app makers.</p>
       </div>
       <div className="svc-list">{services.map((item, i) => <Link key={item.to} className="svc-item" to={item.to} data-rv>
-        <span className="n">0{i + 1}</span>
         <span className="pic"><img src={item.img} alt={item.alt} width="960" height="720" loading="lazy" decoding="async" />{item.note && <span className="chip">{item.note}</span>}</span>
         <h3>{item.name}</h3>
         <p>{item.text}</p>

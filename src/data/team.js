@@ -122,9 +122,9 @@ export const team = [
 ];
 
 export const teamSections = [
-  { number: '01', title: 'Core team', ids: ['diar-abdlkarim', 'stuart-macgregor', 'sean-wilkinson', 'jonathan-tate'] },
-  { number: '02', title: 'Business support', ids: ['max-di-luca', 'john-cook', 'max-ward'] },
-  { number: '03', title: 'Technical team', ids: ['angel-yao', 'genia-penksik', 'melika-hashemi', 'erfan-echresh'] },
+  { title: 'Core team', ids: ['diar-abdlkarim', 'stuart-macgregor', 'sean-wilkinson', 'jonathan-tate'] },
+  { title: 'Business support', ids: ['max-di-luca', 'john-cook', 'max-ward'] },
+  { title: 'Technical team', ids: ['angel-yao', 'genia-penksik', 'melika-hashemi', 'erfan-echresh'] },
 ];
 
 
