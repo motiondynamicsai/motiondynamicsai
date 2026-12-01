@@ -123,6 +123,7 @@
 .dock .btn{width:100%;min-height:52px;box-shadow:0 14px 30px -12px rgba(16,16,16,.45)}
 @keyframes dock-in{from{opacity:0;transform:translateY(16px)}}
 @media (max-width:719px){.dock{display:block}.has-dock main{padding-bottom:76px}}
+@media (max-width:719px){:root{scroll-padding-top:76px}} /* only the 64px bar stays on screen on phones */
 
 /* footer */
 .foot{position:relative;overflow:hidden;background:var(--ink);color:var(--white);isolation:isolate}
