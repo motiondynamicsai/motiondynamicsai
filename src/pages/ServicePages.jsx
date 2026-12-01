@@ -207,10 +207,10 @@ const beyond = [
 
 function ApiHero() {
   return <div className="api-pair">
-    <img className="phone" src="/media/services/teknik-app.webp" alt="The Teknik app’s technique breakdown, with a score for stance, toss, forward swing and follow through" width="590" height="1280" fetchpriority="high" />
+    <span className="device"><img src="/media/services/teknik-app.webp" alt="The Teknik app’s technique breakdown, with a score for stance, toss, forward swing and follow through" width="590" height="1280" fetchpriority="high" /></span>
     <div className="code" aria-label="An illustrative API response for one serve">
-      <div className="code-bar"><i /><i /><i /><span>serve analysis</span><em>Illustrative response</em></div>
-      <pre><code>{'{\n  '}<u>"sport"</u>{': '}<b>"tennis"</b>{',\n  '}<u>"action"</u>{': '}<b>"serve"</b>{',\n  '}<u>"phases"</u>{': [\n'}{serve.map((item, i) => <span key={item.key}>{'    { '}<u>"name"</u>{': '}<b>"{item.key}"</b>{', '}<u>"score"</u>{': '}<mark>{item.score}</mark>{' }'}{i < serve.length - 1 ? ',' : ''}{'\n'}</span>)}{'  ]\n}'}</code></pre>
+      <div className="code-bar"><i /><i /><i /><span>serve.json</span><em>Illustrative</em></div>
+      <pre><code>{'{\n  '}<u>"sport"</u>{': '}<b>"tennis"</b>{',\n  '}<u>"action"</u>{': '}<b>"serve"</b>{',\n  '}<u>"phases"</u>{': {\n'}{serve.map((item, i) => <span key={item.key}>{'    '}<u>"{item.key}"</u>{': '}<mark>{item.score}</mark>{i < serve.length - 1 ? ',' : ''}{'\n'}</span>)}{'  }\n}'}</code></pre>
     </div>
   </div>;
 }
