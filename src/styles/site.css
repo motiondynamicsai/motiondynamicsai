@@ -286,26 +286,29 @@
 .team-teaser .faces img:first-child{margin-left:0}
 @media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
 
-/* forms (Enquiry, RegisterInterest, BookingInterest) */
-.site .sq-form{padding:clamp(20px,3vw,32px);border-radius:var(--r-lg);background:var(--white);box-shadow:0 30px 60px -40px rgba(16,16,16,.35)}
-.site .sq-fields{display:grid;gap:14px}
-.site .sq-field{display:grid;gap:6px}
-.site .sq-field>span{font-size:14px;font-weight:550}
-.site .sq-field input,.site .sq-field textarea,.site .sq-field select{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--stone);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-size:16px;transition:border-color .2s,background .2s}
-.site .sq-field textarea{min-height:120px;resize:vertical}
-.site .sq-field input:hover,.site .sq-field textarea:hover{border-color:#a9a297}
-.site .sq-field input:focus,.site .sq-field textarea:focus,.site .sq-field select:focus{outline:none;border-color:var(--ink);background:var(--white)}
-.site .sq-field input::placeholder,.site .sq-field textarea::placeholder{color:#8b857c}
-.site .sq-form .sq-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:6px;padding:13px 22px;border:1px solid var(--ink);border-radius:var(--r-sm);background:var(--ink);color:var(--paper);font-size:16px;font-weight:550;transition:background .2s}
-.site .sq-form .sq-btn:hover{background:#2a2826}
-.site .sq-form .sq-btn[disabled]{opacity:.6}
-.site .sq-form-note{margin-top:14px;font-size:14px;color:var(--mute)}
-.site .sq-form-note.is-error{color:var(--red)}
-.site .sq-form-note a{text-decoration:underline}
-.site .sq-form.is-done strong{display:block;font-size:21px;letter-spacing:-.01em}
-.site .sq-form.is-done p{margin-top:8px;color:var(--mute)}
-.site .sq-form.is-done:focus{outline:none}
-.site .sq-field .hint{font-size:13px;font-weight:400;color:var(--mute)}
+/* forms (Enquiry, RegisterInterest, BookingInterest). Own class names, so the squash page's sq-form rules
+   never reach them; colours are set in full so dark mode, autofill and system defaults can't wash them out. */
+.form{padding:clamp(20px,3vw,32px);border-radius:var(--r-lg);background:var(--white);color:var(--ink);box-shadow:0 30px 60px -40px rgba(16,16,16,.35);color-scheme:light}
+.form-fields{display:grid;gap:14px}
+.form-field{display:grid;gap:6px}
+.form-field>span{font-size:14px;font-weight:550;color:var(--ink)}
+.form-field .hint{font-weight:400;color:var(--mute)}
+.form-field input,.form-field textarea{width:100%;min-height:50px;margin:0;padding:12px 14px;border:1px solid #B5AEA3;border-radius:var(--r-sm);background:var(--paper);color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--ink);font-size:16px;line-height:1.4;opacity:1;-webkit-appearance:none;appearance:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.form-field textarea{min-height:120px;resize:vertical}
+.form-field input::placeholder,.form-field textarea::placeholder{color:#6F695F;-webkit-text-fill-color:#6F695F;opacity:1}
+.form-field input:hover,.form-field textarea:hover{border-color:#8F887D}
+.form-field input:focus,.form-field textarea:focus{outline:none;border-color:var(--ink);background:var(--white);box-shadow:0 0 0 3px rgba(24,100,211,.18)}
+.form-field input:-webkit-autofill,.form-field input:-webkit-autofill:hover,.form-field input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 40px var(--white) inset;caret-color:var(--ink)}
+.form-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:6px;padding:13px 22px;border:1px solid var(--ink);border-radius:var(--r-sm);background:var(--ink);color:var(--paper);font-size:16px;font-weight:550;transition:background .2s}
+.form-btn:hover{background:#2a2826}
+.form-btn[disabled]{opacity:.6;cursor:progress}
+.form-note{margin-top:14px;font-size:14px;line-height:1.45;color:var(--mute)}
+.form-note b{font-weight:600;color:var(--ink)}
+.form-note.is-error{color:var(--red)}
+.form-note a{text-decoration:underline}
+.form.is-done strong{display:block;font-size:21px;letter-spacing:-.01em}
+.form.is-done p{margin-top:8px;color:var(--mute)}
+.form.is-done:focus{outline:none}
 
 /* ---------- inner pages ---------- */
 .page-hero{padding-block:clamp(40px,6vw,88px) clamp(48px,6vw,96px)}

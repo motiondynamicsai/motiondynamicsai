@@ -8,7 +8,7 @@ export default function ServiceList() {
       <div className="sec-head split">
         <p className="kick" data-rv>Services</p>
         <h2 className="h2" id="services-title" data-rv>The same tracking. <em>Wherever you need it.</em></h2>
-        <p className="lede" data-rv>For a coach, a venue, a broadcaster or a product team: pick the way in that fits.</p>
+        <p className="lede" data-rv>For coaches, venues, broadcasters and app makers.</p>
       </div>
       <div className="svc-list">{services.map((item, i) => <Link key={item.to} className="svc-item" to={item.to} data-rv>
         <span className="n">0{i + 1}</span>

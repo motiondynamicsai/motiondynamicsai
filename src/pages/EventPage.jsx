@@ -51,7 +51,7 @@ export function EventPage() {
         <div className="wrap feature">
           <div>
             <p className="kick" data-rv>What you get</p>
-            <h2 className="h2" id="get-title" data-rv style={{ marginTop: 18 }}>Every match, <em>analysed like the pros.</em></h2>
+            <h2 className="h2" id="get-title" data-rv style={{ marginTop: 18 }}>Each match, analysed like a pro’s.</h2>
             <ul className="ticks" data-rv>
               <li><span><b>Full match video</b> <span>Every rally, ready to watch back on your phone.</span></span></li>
               <li><span><b>Edited highlights</b> <span>The points that decided the match, cut for you.</span></span></li>
@@ -69,7 +69,7 @@ export function EventPage() {
             <h2 className="h2" id="book-title" data-rv style={{ marginTop: 18 }}>{event.bookingsOpen ? 'Book your analysis now.' : 'Be first to book.'}</h2>
             <p className="lede" data-rv style={{ marginTop: 16 }}>{event.bookingsOpen
               ? 'Tell us the player and fixture, then pay securely. If the draw is pending, we’ll match your booking to it.'
-              : 'Leave your details and we’ll email you the moment bookings open, with prices, courts and delivery times.'}</p>
+              : 'Leave your details and we’ll email you when bookings open.'}</p>
             <div className="flow" data-rv style={{ marginTop: 32, gridTemplateColumns: '1fr' }}>
               <div><span className="mono">01 · Before the match</span><b>Pick the player and fixture</b><p>Courts, dates, price per match and delivery time shown before you pay.</p></div>
               <div><span className="mono">02 · On the day</span><b>We film and track the match</b><p>The same tracking seen on SquashTV, on the covered courts.</p></div>
@@ -77,7 +77,7 @@ export function EventPage() {
             </div>
           </div>
           <div data-rv>{event.bookingsOpen && event.bookingUrl
-            ? <div className="sq-form"><p className="lede" style={{ color: 'var(--ink)' }}>Bookings are open.</p><a className="btn coral" style={{ marginTop: 18, width: '100%' }} href={event.bookingUrl}>Book your analysis now<FiArrowRight aria-hidden="true" /></a></div>
+            ? <div className="form"><p className="lede" style={{ color: 'var(--ink)', marginTop: 0 }}>Bookings are open.</p><a className="btn coral" style={{ marginTop: 18, width: '100%' }} href={event.bookingUrl}>Book your analysis now<FiArrowRight aria-hidden="true" /></a></div>
             : <BookingInterest />}</div>
         </div>
       </section>

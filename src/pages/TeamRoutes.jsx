@@ -32,7 +32,7 @@ export function TeamPage() {
       </section>
       <section className="sec sand" aria-labelledby="join-title">
         <div className="wrap feature">
-          <h2 className="h2" id="join-title" data-rv>Let’s build on <em>what moves us.</em></h2>
+          <h2 className="h2" id="join-title" data-rv>Want to work with us?</h2>
           <div data-rv><Link className="btn" to="/#contact">Get in touch<FiArrowRight aria-hidden="true" /></Link></div>
         </div>
       </section>
