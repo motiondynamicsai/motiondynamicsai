@@ -11,7 +11,7 @@ export function useReveal() {
     const root = ref.current;
     if (!root || !('IntersectionObserver' in window)) return undefined;
     const items = [...root.querySelectorAll('[data-rv]')];
-    if (prefersStill()) { items.forEach((el) => el.classList.add('in')); return undefined; }
+    if (prefersStill() || window.location.hash) { items.forEach((el) => el.classList.add('in')); return undefined; } // arriving on a #section: show it as is
     const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('in');

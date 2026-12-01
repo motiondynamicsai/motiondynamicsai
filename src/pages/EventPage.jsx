@@ -63,22 +63,22 @@ export function EventPage() {
       </section>
 
       <section className="sec" id="book" aria-labelledby="book-title">
-        <div className="wrap feature">
+        <div className="wrap feature" style={{ alignItems: 'start' }}>
           <div>
             <p className="kick" data-rv>{event.bookingsOpen ? 'Book now' : 'Bookings open soon'}</p>
             <h2 className="h2" id="book-title" data-rv style={{ marginTop: 18 }}>{event.bookingsOpen ? 'Book your analysis now.' : 'Be first to book.'}</h2>
             <p className="lede" data-rv style={{ marginTop: 16 }}>{event.bookingsOpen
               ? 'Tell us the player and fixture, then pay securely. If the draw is pending, we’ll match your booking to it.'
               : 'Leave your details and we’ll email you when bookings open.'}</p>
-            <div className="flow" data-rv style={{ marginTop: 32, gridTemplateColumns: '1fr' }}>
-              <div><span className="mono">01 · Before the match</span><b>Pick the player and fixture</b><p>Courts, dates, price per match and delivery time shown before you pay.</p></div>
-              <div><span className="mono">02 · On the day</span><b>We film and track the match</b><p>The same tracking seen on SquashTV, on the covered courts.</p></div>
-              <div><span className="mono">03 · After</span><b>Video and report on your phone</b><p>A confirmation email with how to open your footage and report.</p></div>
-            </div>
           </div>
           <div data-rv>{event.bookingsOpen && event.bookingUrl
             ? <div className="form"><p className="lede" style={{ color: 'var(--ink)', marginTop: 0 }}>Bookings are open.</p><a className="btn coral" style={{ marginTop: 18, width: '100%' }} href={event.bookingUrl}>Book your analysis now<FiArrowRight aria-hidden="true" /></a></div>
             : <BookingInterest />}</div>
+        </div>
+        <div className="wrap flow" style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+          <div data-rv><span className="mono">01 · Before the match</span><b>Pick the player and fixture</b><p>Courts, dates, price per match and delivery time shown before you pay.</p></div>
+          <div data-rv><span className="mono">02 · On the day</span><b>We film and track the match</b><p>The same tracking seen on SquashTV, on the covered courts.</p></div>
+          <div data-rv><span className="mono">03 · After</span><b>Video and report on your phone</b><p>A confirmation email with how to open your footage and report.</p></div>
         </div>
       </section>
     </div>
