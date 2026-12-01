@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi';
 import MotionMark from '../assets/motion-dynamics-mark.png';
 import { services } from '../data/services';
+import './Site.css'; // the Services drop-down and menu headings on the squash page
 
 export function MdMark() {
   return <svg viewBox="22.25 22.33 825.54 824.55" aria-hidden="true"><use href="/media/squash/md-mark.svg#md-mark" /></svg>;

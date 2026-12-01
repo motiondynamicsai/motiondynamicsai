@@ -1,46 +1,24 @@
-import { Link } from 'react-router-dom';
-import { Navigation, SiteFooter } from '../components/SiteChrome';
-import { ContactSection, PageHero, PsaEvents, usePageTitle, useReveal } from '../components/SitePage';
-import { TileVideo } from '../components/MoreSections';
-import { services } from '../data/services';
+// The home page, in the order the story runs: a rally and how we analyse it, the four services,
+// three sports, partners in their own words, then the team and a way to get in touch.
+import { SitePage } from '../components/site/Chrome';
+import { usePageMeta, useReveal } from '../components/site/media';
+import Contact from '../components/site/Contact';
+import Opening from '../components/home/Opening';
+import ServiceList from '../components/home/ServiceList';
+import SportsInAction from '../components/home/SportsInAction';
+import PartnerQuotes from '../components/home/PartnerQuotes';
+import { siteDescription } from '../data/event';
 
 export default function Home() {
-  usePageTitle('Motion Dynamics | The Future of Performance Analysis', 'AI-powered video analysis for athletes, coaches and broadcasters. The technology behind professional squash analytics, now available to junior players.');
-  const main = useReveal();
-  return <>
-    <Navigation over />
-    <main id="main" className="sq md" ref={main}>
-      <PageHero
-        gold="We turn sports video"
-        white="into player data."
-        sub="Tracking and analytics for players and coaches, performance labs, live broadcast, and the apps built on our platform."
-        action={{ label: 'See what we do', to: '/#services' }}
-        trust={{ lead: 'Working with', items: ['PSA World Tour', 'SquashTV', 'Teknik'] }}
-        immersive
-        foot={<div className="md-hero-foot">{services.map((item) => <Link key={item.to} to={item.to}><b>{item.name}</b><span>{item.line}</span></Link>)}</div>}
-      >
-        <TileVideo src="/media/home/hero.mp4" poster="/media/home/hero-poster.webp" label="Squash rallies with live tracking drawn over them: player speed, movement, ball path and a 3D replay" />
-      </PageHero>
-
-      <section className="sq-after md-sec" id="services" aria-labelledby="services-title">
-        <div className="kick">Services</div>
-        <h2 id="services-title">The same tracking. <em>Wherever you need it.</em></h2>
-        <div className="md-svc-grid">{services.map((item) => <Link key={item.to} to={item.to}>
-          <img src={item.img} alt={item.alt} width="960" height="720" loading="lazy" decoding="async" />
-          <h3>{item.name}</h3>
-          <p>{item.text}</p>
-          <span className="more">Learn more</span>
-        </Link>)}</div>
-      </section>
-
-      <PsaEvents />
-
-      <ContactSection
-        title="Tell us what you want to measure."
-        lede={<><b>A sport, a venue or a product.</b> Send us a few lines and we’ll tell you how we can help.</>}
-        topic="General enquiry (home page)"
-      />
-    </main>
-    <SiteFooter />
-  </>;
+  usePageMeta('Motion Dynamics | The Future of Performance Analysis', siteDescription);
+  const root = useReveal();
+  return <SitePage>
+    <div ref={root}>
+      <Opening />
+      <ServiceList />
+      <SportsInAction />
+      <PartnerQuotes />
+      <Contact topic="Free demo (home page)" />
+    </div>
+  </SitePage>;
 }
