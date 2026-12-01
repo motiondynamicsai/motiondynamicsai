@@ -23,3 +23,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Brand delivery and copy doc: source files only, kept out of this public repo.
+# Web versions live in public/brand and public/media.
+/assets/
