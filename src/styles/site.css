@@ -185,8 +185,14 @@
 .proof{display:flex;align-items:center;gap:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--rule);font-size:15px;font-weight:500}
 .proof img{height:26px;width:auto;border-radius:4px}
 .opening::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/brand/gradient-02-1920.webp) 70% 50%/cover no-repeat;opacity:.22;-webkit-mask:linear-gradient(90deg,transparent 30%,#000 100%);mask:linear-gradient(90deg,transparent 30%,#000 100%)}
+.wave-line{position:absolute;z-index:0;right:-6%;bottom:-18%;width:min(78vw,1100px);aspect-ratio:2782/2571;pointer-events:none;color:var(--coral)}
+.wave-line path{fill:none;stroke:currentColor;stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s var(--ease-io) .3s forwards;opacity:.45}
+.wave-line .fillwave{fill:url(#wave-fade);stroke:none;opacity:0;animation:fade 1.6s ease 1.8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:.16}}
 @media (max-width:900px){
   .opening-grid{grid-template-columns:1fr}
+  .wave-line{right:-45%;bottom:-4%;width:150vw;opacity:.6}
 }
 
 /* the three beats */
@@ -448,5 +454,7 @@
 
 @media (prefers-reduced-motion:reduce){
   .site *,.site *::before,.site *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .wave-line path{stroke-dashoffset:0}
+  .wave-line .fillwave{opacity:.16}
   .stage-pane.on.cycle .layer.top{animation:none}
 }
