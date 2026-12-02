@@ -8,17 +8,17 @@ import { Corners, useLock } from '../site/media';
 // One rally, three ways: Coll's dive against Crouin at the US Open 2026.
 const BEATS = [
   {
-    id: 'rally', label: 'The rally', tag: 'US Open 2026 · As filmed',
+    id: 'rally', label: 'Raw footage', tag: 'US Open 2026 · As filmed',
     src: '/media/home/beat-rally.mp4', poster: '/media/home/beat-rally-poster.webp',
     caption: 'The rally as filmed: Crouin v Coll at the US Open 2026, ending in Coll’s dive.',
   },
   {
-    id: 'tracking', label: 'The tracking', tag: 'Players · pose · ball',
+    id: 'tracking', label: 'Biometric insight', tag: 'Players · pose · ball',
     src: '/media/home/beat-tracking.mp4', poster: '/media/home/beat-tracking-poster.webp',
     caption: 'The same rally with both players tracked, their body positions drawn and the ball’s path traced.',
   },
   {
-    id: 'replay', label: 'The replay', tag: '3D reconstruction',
+    id: 'replay', label: 'Deep match analytics', tag: '3D reconstruction',
     src: '/media/home/beat-replay.mp4', poster: '/media/home/beat-replay-poster.webp',
     caption: 'Coll’s dive rebuilt in 3D and replayed from angles no camera had.',
   },
