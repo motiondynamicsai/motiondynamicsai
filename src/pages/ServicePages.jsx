@@ -94,9 +94,9 @@ export function PlatformPage() {
       <section className="sec sand" id="founding-offer" aria-labelledby="register-title">
         <div className="wrap contact-grid">
           <div>
-            <p className="kick" data-rv>Founding offer</p>
+            <p className="kick" data-rv>Official launch coming soon</p>
             <h2 className="h2" id="register-title" data-rv style={{ marginTop: 18 }}>Register your interest.</h2>
-            <p className="lede" data-rv>Leave your name and email to claim the founding offer.</p>
+            <p className="lede" data-rv>Leave your name and email and we’ll tell you when we launch.</p>
           </div>
           <div data-rv><RegisterInterest variant="panel" source="analytics-platform-page" skin="site" /></div>
         </div>

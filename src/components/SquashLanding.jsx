@@ -83,7 +83,7 @@ export default function SquashLanding() {
   const stop = () => stage.current.stop();
   useEffect(() => {
     const previous = document.title;
-    document.title = 'Motion Dynamics · Pro-level squash analytics for juniors';
+    document.title = 'Motion Dynamics | Pro-level squash analytics';
     return () => { document.title = previous; };
   }, []);
 
@@ -110,7 +110,7 @@ export default function SquashLanding() {
 
         <div className="sq-hero">
           <h1><span className="sq-h-pro">Pro-level</span> <span className="sq-h-sq">squash analytics</span> <span className="sq-h-aud">Now for juniors, parents, and coaches</span></h1>
-          <div className="sq-offer"><span className="sq-tag">Founding offer</span><span className="sq-deal"><span><b>Free</b>one match analyzed</span><span><b>50%</b>off when we launch</span></span></div>
+          <div className="sq-offer"><span className="sq-tag">Official launch</span><span className="sq-deal sq-deal-one"><span><b>Coming soon</b>We’ll email you when we launch</span></span></div>
           <RegisterInterest variant="hero" source="hero" />
           <div className="sq-slot"><button className="sq-play" type="button" onClick={play}><span className="ic" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M1 1.2v11.6L11 7z" /></svg></span>Watch a pro rally, tracked</button></div>
         </div>
@@ -167,9 +167,9 @@ export default function SquashLanding() {
       <section className="sq-register" id="register" aria-labelledby="register-title">
         <div className="sq-wrap sq-register-grid">
           <div>
-            <div className="kick">Founding offer</div>
+            <div className="kick">Official launch</div>
             <h2 id="register-title">Register your interest.</h2>
-            <div className="sq-deal sq-deal-reg"><span><b>Free</b>one match analyzed</span><span><b>50%</b>off when we launch</span></div>
+            <div className="sq-deal sq-deal-reg sq-deal-one"><span><b>Coming soon</b>We’ll email you when we launch</span></div>
             <ul className="sq-perks">
               <li><b>Just your name and email.</b><span className="sq-perk-rest"> Nothing to pay.</span></li>
             </ul>

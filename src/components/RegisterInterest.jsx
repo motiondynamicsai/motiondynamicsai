@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import emailjs from 'emailjs-com';
 
 const EMAILJS = { service: 'service_ap61j8c', template: 'template_17h6xit', key: 'QwWzmNgXcYEaZX4L1' };
-const OFFER = 'Register interest: free match analysis + 50% off (squash)';
+const OFFER = 'Register interest: official launch (squash)';
 
 // The squash page styles this form with its sq- classes; site pages pass skin="site" for the site's own form styles.
 const SKINS = {
@@ -33,7 +33,7 @@ export default function RegisterInterest({ variant = 'hero', source, skin = 'squ
 
   if (status === 'done') {
     return <div className={`${c.form} is-done`} role="status" tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })}>
-      <div><strong>Thanks for registering{name ? `, ${name}` : ''}! You’re on the waitlist.</strong><p>We’ll email you about the launch. Sign up with this address and you get one match analyzed free and 50% off.</p></div>
+      <div><strong>Thanks for registering{name ? `, ${name}` : ''}! You’re on the waitlist.</strong><p>We’ll email you when we launch.</p></div>
     </div>;
   }
 
@@ -45,6 +45,6 @@ export default function RegisterInterest({ variant = 'hero', source, skin = 'squ
     </div>
     {status === 'error'
       ? <p className={`${c.note} is-error`} role="alert">That didn’t go through. Please try again, or email <a href="mailto:contact@motiondynamics.ai?subject=Register%20interest">contact@motiondynamics.ai</a>.</p>
-      : <p className={c.note}><b>Free match analysis</b> + <b>50% off</b> when we launch. No payment needed.</p>}
+      : <p className={c.note}><b>Official launch coming soon.</b> We’ll email you when we launch. No payment needed.</p>}
   </form>;
 }

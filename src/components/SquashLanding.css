@@ -906,3 +906,5 @@
   .sq-film-events{transition-delay:.15s}
   .sq-film.in .sq-film-card{opacity:1;transform:none}
 }
+/* one-line launch notice in place of the old two-part offer */
+.sq-deal.sq-deal-one{grid-template-columns:1fr}
