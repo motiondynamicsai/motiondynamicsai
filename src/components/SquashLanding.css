@@ -908,3 +908,9 @@
 }
 /* one-line launch notice in place of the old two-part offer */
 .sq-deal.sq-deal-one{grid-template-columns:1fr}
+/* register-interest form: the news tick box and privacy link (shown at every size, unlike the note) */
+.sq-consent{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:10px 6px 0;font-size:13.5px;color:var(--mute)}
+.sq-consent label{display:flex;align-items:center;gap:8px;cursor:pointer;color:#fff}
+.sq-consent input{width:17px;height:17px;margin:0;accent-color:var(--gold)}
+.sq-consent a{text-decoration:underline;color:var(--mute)}
+.sq .hp-field{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}

@@ -98,7 +98,7 @@ export function PlatformPage() {
             <h2 className="h2" id="register-title" data-rv style={{ marginTop: 18 }}>Register your interest.</h2>
             <p className="lede" data-rv>Leave your name and email and we’ll tell you when we launch.</p>
           </div>
-          <div data-rv><RegisterInterest variant="panel" source="analytics-platform-page" skin="site" /></div>
+          <div data-rv><RegisterInterest variant="panel" source="platform" skin="site" /></div>
         </div>
       </section>
     </div>

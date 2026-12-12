@@ -66,6 +66,6 @@ export function MenuLinks({ onNavigate }) {
 export function PageFooter() {
   return <footer className="sq-footer">
     <Link className="sq-brand" to="/" aria-label="Motion Dynamics home"><BrandMark /></Link>
-    <div>{services.map((item) => <Link key={item.to} to={item.to}>{item.short}</Link>)}<Link to="/team">Our team</Link><a href="mailto:contact@motiondynamics.ai">contact@motiondynamics.ai</a><small>© {new Date().getFullYear()} Motion Dynamics</small></div>
+    <div>{services.map((item) => <Link key={item.to} to={item.to}>{item.short}</Link>)}<Link to="/team">Our team</Link><a href="mailto:contact@motiondynamics.ai">contact@motiondynamics.ai</a><Link to="/privacy">Privacy notice</Link><small>© {new Date().getFullYear()} Motion Dynamics</small></div>
   </footer>;
 }

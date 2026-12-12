@@ -111,7 +111,7 @@ export default function SquashLanding() {
         <div className="sq-hero">
           <h1><span className="sq-h-pro">Pro-level</span> <span className="sq-h-sq">squash analytics</span> <span className="sq-h-aud">Now for juniors, parents, and coaches</span></h1>
           <div className="sq-offer"><span className="sq-tag">Official launch</span><span className="sq-deal sq-deal-one"><span><b>Coming soon</b>We’ll email you when we launch</span></span></div>
-          <RegisterInterest variant="hero" source="hero" />
+          <RegisterInterest variant="hero" source="squash-hero" />
           <div className="sq-slot"><button className="sq-play" type="button" onClick={play}><span className="ic" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M1 1.2v11.6L11 7z" /></svg></span>Watch a pro rally, tracked</button></div>
         </div>
         {playing && <button className="sq-close" type="button" onClick={stop} aria-label="Close the rally and go back"><FiX aria-hidden="true" /></button>}
@@ -174,7 +174,7 @@ export default function SquashLanding() {
               <li><b>Just your name and email.</b><span className="sq-perk-rest"> Nothing to pay.</span></li>
             </ul>
           </div>
-          <RegisterInterest variant="panel" source="register-section" />
+          <RegisterInterest variant="panel" source="squash-register" />
         </div>
       </section>
     </main>

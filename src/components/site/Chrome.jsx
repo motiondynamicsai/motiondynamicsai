@@ -120,6 +120,7 @@ function Footer() {
         <div><h2>Contact</h2><ul>
           <li><Link to="/#contact">Book a free demo</Link></li>
           <li><a href="mailto:contact@motiondynamics.ai">contact@motiondynamics.ai</a></li>
+          <li><Link to="/privacy">Privacy notice</Link></li>
         </ul></div>
       </div>
     </div>

@@ -458,3 +458,16 @@
   .wave-line .fillwave{opacity:.16}
   .stage-pane.on.cycle .layer.top{animation:none}
 }
+
+/* register-interest form: the news tick box, the privacy link, and a field only bots fill in */
+.hp-field{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.form-consent{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:14px;font-size:14px;color:var(--mute)}
+.form-consent label{display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--ink)}
+.form-consent input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.form-consent a{text-decoration:underline;color:var(--mute)}
+/* privacy notice */
+.legal{max-width:720px}
+.legal h2{margin-top:40px;font-size:22px;letter-spacing:-.01em}
+.legal p,.legal li{margin-top:12px;font-size:17px;line-height:1.6;color:var(--ink)}
+.legal ul{margin-top:8px;padding-left:20px;list-style:disc}
+.legal a{text-decoration:underline}

@@ -7,7 +7,7 @@ import react from '@vitejs/plugin-react-swc';
 const teamIds = [...readFileSync('src/data/team.js', 'utf8').matchAll(/^\s+id: '([a-z-]+)',$/gm)].map((m) => m[1]);
 const movedIds = ['diar-karim', 'angel', 'melika', 'erfan']; // old profile addresses, redirected via movedProfiles in src/data/team.js
 const serviceRoutes = [...readFileSync('src/data/services.js', 'utf8').matchAll(/^\s+to: '\/([a-z/-]+)',$/gm)].map((m) => m[1]);
-const routes = ['squash', ...serviceRoutes, 'us-junior-open', 'us-junior-open/confirmed', 'team', ...[...teamIds, ...movedIds].map((id) => `team/${id}`)];
+const routes = ['squash', ...serviceRoutes, 'us-junior-open', 'us-junior-open/confirmed', 'privacy', 'team', ...[...teamIds, ...movedIds].map((id) => `team/${id}`)];
 function spaRoutes() {
   return {
     name: 'spa-routes',

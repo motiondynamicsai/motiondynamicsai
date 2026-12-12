@@ -15,6 +15,7 @@ const EventPage = lazy(() => import('./pages/EventPage').then((m) => ({ default:
 const EventConfirmed = lazy(() => import('./pages/EventPage').then((m) => ({ default: m.EventConfirmed })));
 const TeamPage = lazy(() => import('./pages/TeamRoutes').then((m) => ({ default: m.TeamPage })));
 const TeamMemberPage = lazy(() => import('./pages/TeamRoutes').then((m) => ({ default: m.TeamMemberPage })));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
 const NotFound = lazy(() => import('./pages/TeamRoutes').then((m) => ({ default: m.NotFound })));
 
 // The squash stage is dark; every other page is paper. index.html sets the same before anything mounts,
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="/us-junior-open/confirmed" element={<EventConfirmed />} />
         <Route path="/team" element={<TeamPage />} />
         <Route path="/team/:id" element={<TeamMemberPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
